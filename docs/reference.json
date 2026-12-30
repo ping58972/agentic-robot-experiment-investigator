@@ -1,0 +1,3088 @@
+{
+  "project": "Robot Experiment Investigator",
+  "backend": "reference",
+  "model": null,
+  "protocol": null,
+  "passed": 20,
+  "cases": 20,
+  "runs": [
+    {
+      "case": "r01",
+      "backend": "reference",
+      "answer": {
+        "verdict": "knee_saturation",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "knee_saturation"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 4
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                14,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -14,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                15,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -55,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                16,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -55,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                17,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -17,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "knee_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+          },
+          "result": {
+            "verdict": "knee_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.01
+    },
+    {
+      "case": "r02",
+      "backend": "reference",
+      "answer": {
+        "verdict": "hip_saturation",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "hip_saturation"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 4,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                15,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -15,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                56,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -16,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                56,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -17,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                18,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -18,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "hip_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "hip_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.007
+    },
+    {
+      "case": "r03",
+      "backend": "reference",
+      "answer": {
+        "verdict": "ambiguous",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "ambiguous"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 4,
+              "knee": 4
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                16,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -16,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                57,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -57,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                57,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -57,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                19,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -19,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "ambiguous",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+          },
+          "result": {
+            "verdict": "ambiguous",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.006
+    },
+    {
+      "case": "r04",
+      "backend": "reference",
+      "answer": {
+        "verdict": "truncated",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-3"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "truncated"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [
+              "episode-3"
+            ],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-3"
+          },
+          "result": {
+            "ref": "candidate/episode-3",
+            "expected_rows": 8,
+            "observed_rows": 4,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                17,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -17,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                18,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -18,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "truncated",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-3"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "truncated",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-3"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.009
+    },
+    {
+      "case": "r05",
+      "backend": "reference",
+      "answer": {
+        "verdict": "unexplained",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "unexplained"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                18,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -18,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                19,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -19,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                20,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -20,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                21,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -21,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "unexplained",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "unexplained",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.008
+    },
+    {
+      "case": "r06",
+      "backend": "reference",
+      "answer": {
+        "verdict": "stable",
+        "evidence": [
+          "baseline",
+          "candidate"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "stable"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "stable",
+            "evidence": [
+              "baseline",
+              "candidate"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "stable",
+            "evidence": [
+              "baseline",
+              "candidate"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.011
+    },
+    {
+      "case": "r07",
+      "backend": "reference",
+      "answer": {
+        "verdict": "knee_saturation",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "knee_saturation"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 4
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                20,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -20,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                21,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -61,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                22,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -61,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                23,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -23,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "knee_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+          },
+          "result": {
+            "verdict": "knee_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.006
+    },
+    {
+      "case": "r08",
+      "backend": "reference",
+      "answer": {
+        "verdict": "hip_saturation",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "hip_saturation"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 4,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                14,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -14,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                55,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -15,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                55,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -16,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                17,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -17,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "hip_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "hip_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.008
+    },
+    {
+      "case": "r09",
+      "backend": "reference",
+      "answer": {
+        "verdict": "ambiguous",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "ambiguous"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 4,
+              "knee": 4
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                15,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -15,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                56,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -56,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                56,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -56,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                18,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -18,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "ambiguous",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+          },
+          "result": {
+            "verdict": "ambiguous",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.008
+    },
+    {
+      "case": "r10",
+      "backend": "reference",
+      "answer": {
+        "verdict": "truncated",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-3"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "truncated"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [
+              "episode-3"
+            ],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-3"
+          },
+          "result": {
+            "ref": "candidate/episode-3",
+            "expected_rows": 8,
+            "observed_rows": 4,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                16,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -16,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                17,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -17,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "truncated",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-3"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "truncated",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-3"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.007
+    },
+    {
+      "case": "r11",
+      "backend": "reference",
+      "answer": {
+        "verdict": "unexplained",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "unexplained"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                17,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -17,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                18,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -18,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                19,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -19,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                20,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -20,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "unexplained",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "unexplained",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.005
+    },
+    {
+      "case": "r12",
+      "backend": "reference",
+      "answer": {
+        "verdict": "stable",
+        "evidence": [
+          "baseline",
+          "candidate"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "stable"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "stable",
+            "evidence": [
+              "baseline",
+              "candidate"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "stable",
+            "evidence": [
+              "baseline",
+              "candidate"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.006
+    },
+    {
+      "case": "r13",
+      "backend": "reference",
+      "answer": {
+        "verdict": "knee_saturation",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "knee_saturation"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 4
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                19,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -19,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                20,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -60,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                21,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -60,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                22,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -22,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "knee_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+          },
+          "result": {
+            "verdict": "knee_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.006
+    },
+    {
+      "case": "r14",
+      "backend": "reference",
+      "answer": {
+        "verdict": "hip_saturation",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "hip_saturation"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 4,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                20,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -20,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                61,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -21,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                61,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -22,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                23,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -23,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "hip_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "hip_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.005
+    },
+    {
+      "case": "r15",
+      "backend": "reference",
+      "answer": {
+        "verdict": "ambiguous",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "ambiguous"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 4,
+              "knee": 4
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                14,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -14,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                55,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -55,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                55,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -55,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                17,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -17,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "ambiguous",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+          },
+          "result": {
+            "verdict": "ambiguous",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 4}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.006
+    },
+    {
+      "case": "r16",
+      "backend": "reference",
+      "answer": {
+        "verdict": "truncated",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-3"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "truncated"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [
+              "episode-3"
+            ],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-3"
+          },
+          "result": {
+            "ref": "candidate/episode-3",
+            "expected_rows": 8,
+            "observed_rows": 4,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                15,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -15,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                16,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -16,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "truncated",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-3"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "truncated",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-3"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.005
+    },
+    {
+      "case": "r17",
+      "backend": "reference",
+      "answer": {
+        "verdict": "unexplained",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "unexplained"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                16,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -16,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                17,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -17,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                18,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -18,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                19,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -19,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "unexplained",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "unexplained",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.007
+    },
+    {
+      "case": "r18",
+      "backend": "reference",
+      "answer": {
+        "verdict": "stable",
+        "evidence": [
+          "baseline",
+          "candidate"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "stable"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "stable",
+            "evidence": [
+              "baseline",
+              "candidate"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "stable",
+            "evidence": [
+              "baseline",
+              "candidate"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.007
+    },
+    {
+      "case": "r19",
+      "backend": "reference",
+      "answer": {
+        "verdict": "knee_saturation",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "knee_saturation"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 4
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                18,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -18,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                19,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -59,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                20,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -59,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                21,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -21,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "knee_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+          },
+          "result": {
+            "verdict": "knee_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 0, 'knee': 4}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.005
+    },
+    {
+      "case": "r20",
+      "backend": "reference",
+      "answer": {
+        "verdict": "hip_saturation",
+        "evidence": [
+          "baseline",
+          "candidate",
+          "candidate/episode-2"
+        ],
+        "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+      },
+      "scores": {
+        "pass": true,
+        "verdict_ok": true,
+        "evidence_ok": true,
+        "expected_verdict": "hip_saturation"
+      },
+      "error": null,
+      "trace": [
+        {
+          "tool": "list_runs",
+          "args": {},
+          "result": {
+            "runs": [
+              "baseline",
+              "candidate"
+            ],
+            "episodes_per_run": [
+              "episode-1",
+              "episode-2",
+              "episode-3"
+            ],
+            "expected_rows_per_episode": 8
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "baseline"
+          },
+          "result": {
+            "ref": "baseline",
+            "successes": 3,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 0,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "analyze_run",
+          "args": {
+            "run_id": "candidate"
+          },
+          "result": {
+            "ref": "candidate",
+            "successes": 1,
+            "episodes": 3,
+            "mean_seconds_to_stand": 2.0,
+            "incomplete_episodes": [],
+            "failed_at_limit": {
+              "hip": 4,
+              "knee": 0
+            }
+          }
+        },
+        {
+          "tool": "inspect_episode",
+          "args": {
+            "run_id": "candidate",
+            "episode": "episode-2"
+          },
+          "result": {
+            "ref": "candidate/episode-2",
+            "expected_rows": 8,
+            "observed_rows": 8,
+            "limit_nm": 50,
+            "columns": [
+              "time_s",
+              "joint",
+              "torque_nm",
+              "stood"
+            ],
+            "samples": [
+              [
+                0,
+                "hip",
+                19,
+                "false"
+              ],
+              [
+                0,
+                "knee",
+                -19,
+                "false"
+              ],
+              [
+                1,
+                "hip",
+                60,
+                "false"
+              ],
+              [
+                1,
+                "knee",
+                -20,
+                "false"
+              ],
+              [
+                2,
+                "hip",
+                60,
+                "false"
+              ],
+              [
+                2,
+                "knee",
+                -21,
+                "false"
+              ],
+              [
+                3,
+                "hip",
+                22,
+                "false"
+              ],
+              [
+                3,
+                "knee",
+                -22,
+                "false"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "verdict": "hip_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+          },
+          "result": {
+            "verdict": "hip_saturation",
+            "evidence": [
+              "baseline",
+              "candidate",
+              "candidate/episode-2"
+            ],
+            "rationale": "Compared both summaries. Failed-episode saturation counts were {'hip': 4, 'knee': 0}."
+          }
+        }
+      ],
+      "model_usage": {
+        "requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "elapsed_seconds": 0.005
+    }
+  ]
+}

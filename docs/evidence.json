@@ -1,0 +1,59 @@
+{
+  "title": "Robot Experiment Investigator",
+  "repository": "https://github.com/ping58972/agentic-robot-experiment-investigator",
+  "skills": [
+    "Python",
+    "Rust",
+    "Agentic AI",
+    "Tool Calling",
+    "Robotics Telemetry",
+    "Evidence Validation"
+  ],
+  "summary": "A tool-calling agent that compares two robot get-up runs, inspects episode-level torque evidence, and returns a cited diagnosis.",
+  "result": "The tool-calling model delivered the correct diagnosis and citations on 2/4 synthetic cases.",
+  "details": "The model chose 2/4 correct verdicts, and 4/4 included sufficient evidence IDs. The model misclassified the tied torque pattern and the truncated run. Citation checks verify provenance and cannot establish a correct diagnosis. The single-call model passed 0/4 on the same cases and selected 2/4 correct verdicts. The iterative run assembled verified summary citations from its tool trace. The single-call response supplied its own references from the full packet.",
+  "verification": {
+    "reference": "20/20",
+    "local_model": "2/4",
+    "strict_pass": "Correct result with all project-required evidence and verification.",
+    "verification_log": "docs/verification.txt",
+    "tests": 5,
+    "tested_on": "Python 3.14.3, macOS 26.7.3, Apple M4"
+  },
+  "model": {
+    "name": "Qwen3-4B-Instruct-2507 Q4_K_M",
+    "runtime": "llama.cpp b13842",
+    "protocol": "json",
+    "weight_source": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9"
+  },
+  "source_evidence": [
+    {
+      "skill": "Cross-language tool integration",
+      "file": "investigator.py"
+    },
+    {
+      "skill": "Evidence-grounded triage",
+      "file": "investigator.py"
+    },
+    {
+      "skill": "Evaluation and model comparison",
+      "file": "fixtures/cases.json"
+    },
+    {
+      "skill": "Tool schemas and bounded execution",
+      "file": "agent_runtime.py"
+    }
+  ],
+  "artifacts": [
+    "docs/reference.json",
+    "docs/llm.json",
+    "docs/architecture.png",
+    "docs/results.png",
+    "docs/demo-terminal.png",
+    "docs/demo.mp4",
+    "docs/verification.txt",
+    "docs/single.json"
+  ],
+  "ai_assisted": true,
+  "demo_command": "python3 investigator.py demo --case r04"
+}

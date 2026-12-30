@@ -1,0 +1,82 @@
+{
+  "r01": {
+    "profile": "knee_saturation",
+    "variation": 0
+  },
+  "r02": {
+    "profile": "hip_saturation",
+    "variation": 1
+  },
+  "r03": {
+    "profile": "ambiguous",
+    "variation": 2
+  },
+  "r04": {
+    "profile": "truncated",
+    "variation": 3
+  },
+  "r05": {
+    "profile": "unexplained",
+    "variation": 4
+  },
+  "r06": {
+    "profile": "stable",
+    "variation": 5
+  },
+  "r07": {
+    "profile": "knee_saturation",
+    "variation": 6
+  },
+  "r08": {
+    "profile": "hip_saturation",
+    "variation": 0
+  },
+  "r09": {
+    "profile": "ambiguous",
+    "variation": 1
+  },
+  "r10": {
+    "profile": "truncated",
+    "variation": 2
+  },
+  "r11": {
+    "profile": "unexplained",
+    "variation": 3
+  },
+  "r12": {
+    "profile": "stable",
+    "variation": 4
+  },
+  "r13": {
+    "profile": "knee_saturation",
+    "variation": 5
+  },
+  "r14": {
+    "profile": "hip_saturation",
+    "variation": 6
+  },
+  "r15": {
+    "profile": "ambiguous",
+    "variation": 0
+  },
+  "r16": {
+    "profile": "truncated",
+    "variation": 1
+  },
+  "r17": {
+    "profile": "unexplained",
+    "variation": 2
+  },
+  "r18": {
+    "profile": "stable",
+    "variation": 3
+  },
+  "r19": {
+    "profile": "knee_saturation",
+    "variation": 4
+  },
+  "r20": {
+    "profile": "hip_saturation",
+    "variation": 5
+  }
+}

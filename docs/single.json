@@ -1,0 +1,114 @@
+{
+  "project": "Robot Experiment Investigator",
+  "backend": "single",
+  "model": "qwen3-4b-instruct",
+  "protocol": null,
+  "passed": 0,
+  "cases": 4,
+  "runs": [
+    {
+      "case": "r02",
+      "backend": "single",
+      "answer": {
+        "verdict": "truncated",
+        "evidence": [
+          "candidate/episode-2",
+          "candidate/episode-3"
+        ],
+        "rationale": "The candidate get-up experiment shows a failure at the hip joint limit (56 Nm exceeds the 50 Nm limit) in two episodes (episode-2 and episode-3), leading to truncation of the standing phase. Although the mean time to stand is identical (2.0 seconds) to the baseline, the joint torque at the hip in at"
+      },
+      "scores": {
+        "pass": false,
+        "verdict_ok": false,
+        "evidence_ok": false,
+        "expected_verdict": "hip_saturation"
+      },
+      "error": null,
+      "trace": [],
+      "model_usage": {
+        "requests": 1,
+        "prompt_tokens": 731,
+        "completion_tokens": 108
+      },
+      "elapsed_seconds": 23.703
+    },
+    {
+      "case": "r03",
+      "backend": "single",
+      "answer": {
+        "verdict": "truncated",
+        "evidence": [
+          "candidate/episode-2",
+          "candidate/episode-3"
+        ],
+        "rationale": "The candidate get-up experiment shows a failure at the torque limit for both hip and knee joints in episodes 2 and 3, where torque exceeds the 50 NM limit (e.g., 57 NM applied). This indicates that the joint torque reached a limit and the system did not progress to standing. Although the episodes do"
+      },
+      "scores": {
+        "pass": false,
+        "verdict_ok": false,
+        "evidence_ok": false,
+        "expected_verdict": "ambiguous"
+      },
+      "error": null,
+      "trace": [],
+      "model_usage": {
+        "requests": 1,
+        "prompt_tokens": 731,
+        "completion_tokens": 101
+      },
+      "elapsed_seconds": 15.614
+    },
+    {
+      "case": "r04",
+      "backend": "single",
+      "answer": {
+        "verdict": "truncated",
+        "evidence": [
+          "candidate/episode-3"
+        ],
+        "rationale": "The candidate get-up experiment has one incomplete episode (episode-3), where only 4 out of 8 expected rows are observed, indicating a truncation of data. The baseline has full episodes with 3 successes, while the candidate has only 1 success across 3 episodes, with the failure in episode-3 being un"
+      },
+      "scores": {
+        "pass": false,
+        "verdict_ok": true,
+        "evidence_ok": false,
+        "expected_verdict": "truncated"
+      },
+      "error": null,
+      "trace": [],
+      "model_usage": {
+        "requests": 1,
+        "prompt_tokens": 681,
+        "completion_tokens": 93
+      },
+      "elapsed_seconds": 12.743
+    },
+    {
+      "case": "r06",
+      "backend": "single",
+      "answer": {
+        "verdict": "stable",
+        "evidence": [
+          "candidate/episode-1",
+          "candidate/episode-2",
+          "candidate/episode-3"
+        ],
+        "rationale": "The candidate get-up experiment shows identical performance to the baseline across all episodes: 3 successes, mean stand time of 2.0 seconds, no incomplete episodes, and no failures at joint limits (hip or knee). Each episode demonstrates a consistent transition from false to true 'stood' status at "
+      },
+      "scores": {
+        "pass": false,
+        "verdict_ok": true,
+        "evidence_ok": false,
+        "expected_verdict": "stable"
+      },
+      "error": null,
+      "trace": [],
+      "model_usage": {
+        "requests": 1,
+        "prompt_tokens": 731,
+        "completion_tokens": 103
+      },
+      "elapsed_seconds": 18.58
+    }
+  ]
+}

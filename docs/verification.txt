@@ -1,0 +1,11 @@
+Python 3.14.3
+test_finish_rejects_unread_summary_and_episode (test_policy.RolloutEvidenceTests.test_finish_rejects_unread_summary_and_episode) ... ok
+test_missing_rows_materialize_in_truncated_candidate_only (test_policy.RolloutEvidenceTests.test_missing_rows_materialize_in_truncated_candidate_only) ... ok
+test_finish_validates_array_and_prevents_further_effects (test_runtime.RuntimeTests.test_finish_validates_array_and_prevents_further_effects) ... ok
+test_model_endpoint_requires_http_loopback (test_runtime.RuntimeTests.test_model_endpoint_requires_http_loopback) ... ok
+test_validates_before_dispatch_and_enforces_budget (test_runtime.RuntimeTests.test_validates_before_dispatch_and_enforces_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
